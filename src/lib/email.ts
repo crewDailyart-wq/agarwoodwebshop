@@ -143,3 +143,40 @@ export function sendOrderConfirmationEmail(order: ConfirmationOrder, accountLink
     (accountLink ? `\nView your order: ${accountLink}\n` : "");
   return send({ to: order.email, subject: `Your ${site.name} order ${order.ref}`, html, text });
 }
+
+/** Tells the shop owner about a bank-transfer or cash order, so it can be prepared once payment arrives. */
+export function sendOwnerOrderEmail(order: {
+  ref: string;
+  method: string;
+  totalCents: number;
+  shippingCents: number;
+  carrier?: string;
+  customer: Record<string, string>;
+  lines: { name: string; quantity: number; unitCents: number }[];
+}) {
+  const to = site.contactEmail;
+  if (!to) return Promise.resolve(false);
+  const lines = order.lines.map((l) => `${l.quantity} x ${l.name} (${formatMoney(l.unitCents)} each)`);
+  const c = order.customer;
+  const how = order.method === "cash" ? "CASH sent by post" : "BANK TRANSFER";
+  const text = [
+    `New order ${order.ref} - waiting for payment (${how})`,
+    "",
+    ...lines,
+    `Shipping${order.carrier ? ` (${order.carrier})` : ""}: ${formatMoney(order.shippingCents)}`,
+    `Total: ${formatMoney(order.totalCents)}`,
+    "",
+    "Customer:",
+    `${c.name}`,
+    `${c.street}`,
+    `${c.postalCode} ${c.city}, ${c.country}`,
+    `${c.email}`,
+    "",
+    `Payment reference: ${order.ref}. Prepare the order once the payment has arrived.`,
+  ].join("\n");
+  const html = layout(
+    `New order ${order.ref}`,
+    `<p>Waiting for payment (<strong>${esc(how)}</strong>).</p><pre style="font-family:inherit;white-space:pre-wrap">${esc(text)}</pre>`,
+  );
+  return send({ to, subject: `New order ${order.ref} (${how})`, html, text });
+}

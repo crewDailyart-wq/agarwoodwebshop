@@ -6,6 +6,8 @@
  * is posted to ORDER_NOTIFY_WEBHOOK_URL (for example a Zapier or Make hook that e-mails the
  * owner) and an order is only accepted if that succeeds, so none can get lost.
  */
+import { sendOwnerOrderEmail } from "@/lib/email";
+
 export type OfflineMethod = "bank-transfer" | "cash";
 
 export type OfflineOrder = {
@@ -19,7 +21,7 @@ export type OfflineOrder = {
 };
 
 export function offlineConfig() {
-  const notify = Boolean(process.env.ORDER_NOTIFY_WEBHOOK_URL);
+  const notify = Boolean(process.env.ORDER_NOTIFY_WEBHOOK_URL || process.env.RESEND_API_KEY);
   const bank = {
     accountName: process.env.BANK_ACCOUNT_NAME ?? "",
     iban: process.env.BANK_IBAN ?? "",
@@ -36,6 +38,13 @@ export function offlineConfig() {
 
 export async function notifyOwner(order: OfflineOrder): Promise<boolean> {
   console.info("Offline order", JSON.stringify(order));
+  // The owner is told by e-mail, and also by webhook if one is configured. One success is enough:
+  // the order is also saved in the database.
+  const results = await Promise.all([sendOwnerOrderEmail(order), postWebhook(order)]);
+  return results.some(Boolean);
+}
+
+async function postWebhook(order: OfflineOrder): Promise<boolean> {
   const url = process.env.ORDER_NOTIFY_WEBHOOK_URL;
   if (!url) return false;
   try {

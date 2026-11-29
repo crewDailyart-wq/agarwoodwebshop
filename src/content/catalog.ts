@@ -447,7 +447,8 @@ export const products: Record<ProductId, Product> = {
     description: [
       "We hereby present our agarwood set, consisting of all varieties of agarwood in our current assortment: high oil agarwood from Southern China in 3 forms: large chips, middle size chips, granules and high oil Vietnamese agarwood chips in 2 forms: regular chips and thin chips. Of each variety from Southern China we include 10 grams, and of each Vietnamese variety we include 10 grams, totalling to 50 grams of true agarwood, which should last a long time, as you need very little agarwood each session to perfume yourself or your surroundings. Along with the agarwood you will get a standard and simple incense burner, incense tongs, 3x10 tablets of incense coal, 3x heat resistant pads, 30 grams of our pure Camphor.",
     ],
-    priceCents: 13500, // owner, Oct 2026 (was 150)
+    priceCents: 13000, // owner, Nov 2026
+    priceConfirmed: true,
     stock: null,
     variants: [],
     setContents: [
