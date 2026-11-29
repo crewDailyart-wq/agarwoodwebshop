@@ -168,9 +168,15 @@ export async function Footer() {
       {/* Bottom bar */}
       <div className="relative overflow-hidden border-t border-gold/50 bg-black">
         <StripSmoke />
-        <p className="relative mx-auto flex h-14 max-w-[1400px] items-center justify-center px-5 text-center font-[family-name:var(--font-caps)] text-[0.7rem] tracking-[0.16em] text-gold-bright [text-shadow:0_0_3px_#000,0_0_7px_#000,0_0_14px_#000,0_0_22px_#000] sm:px-8">
-          © {site.name}. All rights reserved.
-        </p>
+        <div className="relative mx-auto flex max-w-[1400px] flex-col items-center gap-1 px-5 py-6 text-center [text-shadow:0_0_3px_#000,0_0_7px_#000,0_0_14px_#000,0_0_22px_#000] sm:px-8">
+          <p lang="ar" dir="rtl" className="quran text-[1.9rem] leading-[1.6]">
+            اللَّهُمَّ بَارِكْ
+          </p>
+          <p className="eyebrow eyebrow-gold !tracking-[0.34em]">O Allah, bless.</p>
+          <p className="mt-4 font-[family-name:var(--font-caps)] text-[0.7rem] tracking-[0.16em] text-gold-bright">
+            © {site.name}. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );

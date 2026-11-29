@@ -59,7 +59,10 @@ function layout(title: string, bodyHtml: string, button?: { label: string; href:
       <h1 style="font-weight:normal;font-size:24px;margin:0 0 18px;color:#062012">${esc(title)}</h1>
       ${bodyHtml}${btn}
     </td></tr>
-    <tr><td align="center" style="padding:18px;background:#062012;font-family:Georgia,serif;font-size:12px;letter-spacing:2px;color:#d4ad62;text-transform:uppercase">Rare woods. A more fragrant world.</td></tr>
+    <tr><td align="center" style="padding:22px 18px 20px;background:#062012;color:#d4ad62">
+      <div lang="ar" dir="rtl" style="font-family:'Amiri','Traditional Arabic','Geeza Pro',Tahoma,serif;font-size:30px;line-height:1.4;color:#e6c47e">اللَّهُمَّ بَارِكْ</div>
+      <div style="font-family:Georgia,serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;padding-top:4px">O Allah, bless.</div>
+    </td></tr>
    </table></td></tr></table></body></html>`;
 }
 
