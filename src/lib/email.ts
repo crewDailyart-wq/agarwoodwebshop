@@ -180,3 +180,50 @@ export function sendOwnerOrderEmail(order: {
   );
   return send({ to, subject: `New order ${order.ref} (${how})`, html, text });
 }
+
+/** Sent to the customer after a bank-transfer or cash order: what to pay, where, and with which reference. */
+export function sendOfflinePaymentEmail(order: {
+  ref: string;
+  method: "bank-transfer" | "cash";
+  email: string;
+  name: string;
+  totalCents: number;
+  lines: { name: string; quantity: number; unitCents: number }[];
+  shippingCents: number;
+  bank: { accountName: string; iban: string; bic: string };
+  cashAddress: string;
+}) {
+  const transfer = order.method === "bank-transfer";
+  const details: [string, string][] = [
+    ["Amount", formatMoney(order.totalCents)],
+    ["Payment reference", order.ref],
+    ...(transfer
+      ? ([
+          ["Account holder", order.bank.accountName],
+          ["IBAN", order.bank.iban],
+          ...(order.bank.bic ? [["BIC", order.bank.bic]] : []),
+        ] as [string, string][])
+      : ([["Send the cash to", order.cashAddress]] as [string, string][])),
+  ];
+  const rows = order.lines
+    .map((l) => `<tr><td style="padding:4px 0">${esc(l.name)} × ${l.quantity}</td><td align="right">${formatMoney(l.unitCents * l.quantity)}</td></tr>`)
+    .join("");
+  const table = details
+    .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#6b6755">${esc(k)}</td><td style="padding:6px 0"><strong>${esc(v)}</strong></td></tr>`)
+    .join("");
+  const intro = transfer
+    ? "Please transfer the amount below and mention the payment reference. We send your order as soon as the payment has arrived."
+    : "Please send the cash below and write the payment reference on the envelope. We send your order as soon as it has arrived. Cash sent by post is at your own risk.";
+  const html = layout(
+    "Your order is registered",
+    `<p>${hello(order.name)}</p><p>Thank you for your order <strong>${esc(order.ref)}</strong>. ${intro}</p>
+     <table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0">${table}</table>
+     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d9c8a0;border-bottom:1px solid #d9c8a0;margin:18px 0">${rows}
+      <tr><td style="padding:6px 0;color:#6b6755">Shipping</td><td align="right" style="color:#6b6755">${order.shippingCents === 0 ? "Free" : formatMoney(order.shippingCents)}</td></tr></table>`,
+  );
+  const text =
+    `Thank you for your order ${order.ref}.\n\n${intro}\n\n` +
+    details.map(([k, v]) => `${k}: ${v}`).join("\n") +
+    "\n";
+  return send({ to: order.email, subject: `Your ${site.name} order ${order.ref}: payment details`, html, text });
+}

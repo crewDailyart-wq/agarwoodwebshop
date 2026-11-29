@@ -9,6 +9,7 @@ import {
   priceOrder,
   shippingFor,
 } from "@/lib/checkout";
+import { sendOfflinePaymentEmail } from "@/lib/email";
 import { notifyOwner, offlineConfig, type OfflineMethod } from "@/lib/offline-payments";
 import { attachMolliePayment, markOrderFailed, saveOrder } from "@/lib/orders";
 import { getUser } from "@/lib/session";
@@ -112,6 +113,18 @@ export async function POST(request: Request) {
       ...record,
       status: method === "cash" ? "awaiting_cash" : "awaiting_transfer",
       paymentMethod: method as OfflineMethod,
+    });
+    // Best effort: the customer also gets the payment details by e-mail.
+    await sendOfflinePaymentEmail({
+      ref,
+      method: method as OfflineMethod,
+      email,
+      name,
+      totalCents,
+      lines: record.lines,
+      shippingCents,
+      bank: offline.bank,
+      cashAddress: offline.cashAddress,
     });
     const response = NextResponse.json({ redirectTo: "/order/offline" });
     response.cookies.set("lastOffline", JSON.stringify({ ref, method, totalCents, email }), {
