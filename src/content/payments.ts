@@ -35,3 +35,15 @@ export const mollieMethods: PaymentMethod[] = [
   { id: "paysafecard", name: "paysafecard" },
   { id: "directdebit", name: "SEPA Direct Debit" },
 ].map((m) => ({ ...m, logo: logo(m.id) }));
+
+/**
+ * The methods shown in the site footer: exactly what the Mollie checkout offers customers.
+ * Update this list when the methods switched on in the Mollie dashboard change.
+ */
+export const footerMethods: PaymentMethod[] = [
+  { id: "creditcard", name: "Card" },
+  { id: "ideal", name: "iDEAL | Wero" },
+  { id: "bancontact", name: "Bancontact" },
+  { id: "belfius", name: "Belfius Pay Button" },
+  { id: "paybybank", name: "Pay By Bank" },
+].map((m) => ({ ...m, logo: logo(m.id) }));

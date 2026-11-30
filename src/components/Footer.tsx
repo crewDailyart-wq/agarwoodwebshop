@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { Logo } from "./Header";
 import { nav } from "@/content/nav";
-import { getMollieMethods } from "@/lib/mollie-methods";
+import { footerMethods } from "@/content/payments";
 import { PaymentLogos } from "./PaymentLogos";
 import { StripSmoke } from "./StripSmoke";
 import { Suspense } from "react";
@@ -52,7 +52,6 @@ function LinkList({ items, label }: { items: { href: string; label: string }[]; 
 }
 
 export async function Footer() {
-  const methods = await getMollieMethods();
   return (
     <footer className="mt-auto border-t-2 border-gold-line bg-night/90">
       <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-12 sm:px-8">
@@ -136,7 +135,7 @@ export async function Footer() {
 
           <section>
             <ColumnTitle>Payment</ColumnTitle>
-            <PaymentLogos methods={methods} />
+            <PaymentLogos methods={footerMethods} />
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Other ways to pay">
               {["Direct bank transfer", "Cash"].map((p) => (
                 <li
