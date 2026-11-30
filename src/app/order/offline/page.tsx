@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ClearCart } from "@/components/ClearCart";
+import { Praise } from "@/components/Praise";
 import { formatMoney } from "@/lib/money";
 import { offlineConfig } from "@/lib/offline-payments";
 
@@ -39,6 +40,7 @@ async function Instructions() {
   return (
     <>
       <ClearCart />
+      <Praise />
       <p className="eyebrow mb-4">Thank you</p>
       <h1 className="display text-5xl sm:text-6xl">Your order is registered.</h1>
       <p className="mt-6 max-w-xl text-ivory-soft">
