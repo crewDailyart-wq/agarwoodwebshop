@@ -26,6 +26,7 @@ async function Instructions() {
   if (!order?.ref || (order.method !== "bank-transfer" && order.method !== "cash")) {
     return (
       <>
+        <Praise variant="always" />
         <h1 className="display text-5xl sm:text-6xl">We couldn&apos;t find an order.</h1>
         <Link href="/checkout" className="btn btn-solid mt-10">
           Back to checkout

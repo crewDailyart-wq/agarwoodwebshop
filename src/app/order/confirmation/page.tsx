@@ -32,6 +32,7 @@ async function Status() {
   if (!payment) {
     return (
       <>
+        <Praise variant="always" />
         <h1 className="display text-5xl sm:text-6xl">We couldn&apos;t find an order.</h1>
         <p className="mt-6 max-w-md text-ivory-soft">
           If you just paid, your confirmation is on its way by email.
@@ -63,6 +64,7 @@ async function Status() {
   if (payment.status === "open" || payment.status === "pending") {
     return (
       <>
+        <Praise variant="always" />
         <h1 className="display text-5xl sm:text-6xl">Waiting for your payment.</h1>
         <p className="mt-6 max-w-md text-ivory-soft">
           We haven&apos;t received confirmation yet. Refresh this page in a moment.
@@ -73,6 +75,7 @@ async function Status() {
 
   return (
     <>
+      <Praise variant="always" />
       <h1 className="display text-5xl sm:text-6xl">The payment didn&apos;t go through.</h1>
       <p className="mt-6 max-w-md text-ivory-soft">
         Nothing was charged. Your cart is still waiting.
