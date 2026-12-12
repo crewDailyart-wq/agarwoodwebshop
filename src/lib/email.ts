@@ -161,9 +161,10 @@ export function sendOwnerOrderEmail(order: {
   if (!to) return Promise.resolve(false);
   const lines = order.lines.map((l) => `${l.quantity} x ${l.name} (${formatMoney(l.unitCents)} each)`);
   const c = order.customer;
-  const how = order.method === "cash" ? "CASH sent by post" : "BANK TRANSFER";
+  const paid = order.method === "online";
+  const how = paid ? "PAID ONLINE (Mollie)" : order.method === "cash" ? "CASH sent by post" : "BANK TRANSFER";
   const text = [
-    `New order ${order.ref} - waiting for payment (${how})`,
+    `New order ${order.ref} - ${paid ? "PAID" : "waiting for payment"} (${how})`,
     "",
     ...lines,
     `Shipping${order.carrier ? ` (${order.carrier})` : ""}: ${formatMoney(order.shippingCents)}`,
@@ -175,11 +176,13 @@ export function sendOwnerOrderEmail(order: {
     `${c.postalCode} ${c.city}, ${c.country}`,
     `${c.email}`,
     "",
-    `Payment reference: ${order.ref}. Prepare the order once the payment has arrived.`,
+    paid
+      ? `Payment received through Mollie. Reference: ${order.ref}. You can prepare and send the order.`
+      : `Payment reference: ${order.ref}. Prepare the order once the payment has arrived.`,
   ].join("\n");
   const html = layout(
     `New order ${order.ref}`,
-    `<p>Waiting for payment (<strong>${esc(how)}</strong>).</p><pre style="font-family:inherit;white-space:pre-wrap">${esc(text)}</pre>`,
+    `<p>${paid ? "Payment received" : "Waiting for payment"} (<strong>${esc(how)}</strong>).</p><pre style="font-family:inherit;white-space:pre-wrap">${esc(text)}</pre>`,
   );
   return send({ to, subject: `New order ${order.ref} (${how})`, html, text });
 }

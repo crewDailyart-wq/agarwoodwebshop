@@ -1,7 +1,7 @@
 import "server-only";
 import { getProduct, lineName, type ProductId } from "@/content/catalog";
 import { dbConfigured, query } from "@/lib/db";
-import { origin, sendOrderConfirmationEmail } from "@/lib/email";
+import { origin, sendOrderConfirmationEmail, sendOwnerOrderEmail } from "@/lib/email";
 import type { OrderStatus } from "@/lib/order-status";
 
 export type OrderLineRecord = { id: string; name: string; quantity: number; unitCents: number; variantId?: string };
@@ -214,6 +214,21 @@ async function rebuildFromPayment(payment: MolliePayment, ref: string) {
 }
 
 async function sendConfirmation(order: OrderRecord, hasAccount: boolean) {
+  // Tell the owner first, so she always sees what was ordered, even if the customer's e-mail fails.
+  try {
+    const a = order.address as unknown as Record<string, string>;
+    await sendOwnerOrderEmail({
+      ref: order.ref,
+      method: "online",
+      totalCents: order.totalCents,
+      shippingCents: order.shippingCents,
+      carrier: a?.carrier,
+      customer: { name: order.name, email: order.email, ...a },
+      lines: order.lines,
+    });
+  } catch (err) {
+    console.error("Owner e-mail failed", order.ref, err);
+  }
   const ok = await sendOrderConfirmationEmail(
     {
       ref: order.ref,
