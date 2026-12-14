@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { CheckoutForm } from "@/components/CheckoutForm";
+import { ShippingNotice } from "@/components/ShippingNotice";
 import { getShippingInfo, mollieConfigured } from "@/lib/checkout";
 import { getMollieMethods } from "@/lib/mollie-methods";
 import { offlineConfig } from "@/lib/offline-payments";
@@ -29,7 +30,8 @@ async function Form() {
 export default function CheckoutPage() {
   return (
     <div className="mx-auto max-w-7xl px-5 pb-12 pt-14 sm:px-8 sm:pt-20">
-      <h1 className="display mb-12 text-5xl sm:text-6xl">Checkout</h1>
+      <h1 className="display mb-8 text-5xl sm:text-6xl">Checkout</h1>
+      <ShippingNotice />
       <Suspense fallback={<p className="text-ivory-soft">Loading…</p>}>
         <Form />
       </Suspense>

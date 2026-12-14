@@ -5,6 +5,7 @@ import { BakhoorSmoke } from "@/components/BakhoorSmoke";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ShippingNotice } from "@/components/ShippingNotice";
 import { site } from "@/content/site";
 
 // Self-hosted (src/fonts) so the build never depends on Google Fonts.
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <ShippingNotice variant="bar" />
         <Header />
         <main id="main" className="flex-1">
           {children}

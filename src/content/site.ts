@@ -5,6 +5,13 @@ import type { ShippingRates } from "@/lib/shipping";
  * Nothing in this file is a verified fact about the goods: facts about sourcing
  * live in `catalog.ts` under `provenance` and stay `null` until verified.
  */
+/**
+ * Notice shown across the shop while the owners are away (set to null to hide it everywhere).
+ * Owner's wording, Dec 2026: 'Umrah trip.
+ */
+export const shippingNotice: string | null =
+  "All orders placed will be shipped from 18 Rajab / 27 December, as we will be outside our working grounds during that time. Barakallahu feekum.";
+
 export const site = {
   /** Working brand name. Change here and it changes everywhere. */
   name: "ALUWWAH",
